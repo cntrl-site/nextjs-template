@@ -46,7 +46,8 @@ export const getStaticProps: GetStaticProps<PageProps, ParamsWithSlug> = async (
     throw e;
   }
   const sectionData = await cntrlSdkContext.resolveSectionData(cntrlPageData.article.sections);
-  const lang = cntrlPageData.project.pages.find(page => page.slug === slug)?.lang;
+  const currentPage = cntrlPageData.project.pages.find(page => page.slug === slug);
+  const lang = (currentPage?.meta?.enabled ? currentPage.lang : undefined) || cntrlPageData.project.meta.lang;
 
   return {
     props: {
